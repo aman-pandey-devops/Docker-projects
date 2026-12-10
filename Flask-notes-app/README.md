@@ -305,21 +305,38 @@ The following checks were performed during deployment:
 
 ## Project Screenshots
 
-Screenshots are stored in the `screenshots/` directory.
+### Application running in browser
+![Application running](screenshots/application-running-ss.png)
 
-| Screenshot | Description |
-|---|---|
-| `application-running-ss.png` | Application running in browser |
-| `note-added-ss.png` | Note added through the application |
-| `container-running-ss.png` | Docker containers running |
-| `database-record-ss.png` | Notes stored in PostgreSQL |
-| `ec2-instance-ss.png` | EC2 instance details |
-| `vpc-architecture-ss.png` | VPC and networking resources |
-| `security-group-ss.png` | Security Group inbound rules |
-| `s3-read-access-ss.png` | Successful S3 object read |
-| `s3-write-denied-ss.png` | S3 upload denied |
-| `cloudwatch-alarm-ss.png` | CloudWatch alarm configuration |
-| `sns-confirmed-ss.png` | Confirmed SNS subscription |
+### Note added
+![Note added](screenshots/note-added-ss.png)
+
+### Docker containers running
+![Containers running](screenshots/container-running-ss.png)
+
+### Notes stored in PostgreSQL
+![Database record](screenshots/database-record-ss.png)
+
+### EC2 instance
+![EC2 instance](screenshots/ec2-instance-ss.png)
+
+### VPC architecture
+![VPC architecture](screenshots/vpc-architecture-ss.png)
+
+### Security Group rules
+![Security group](screenshots/security-group-ss.png)
+
+### S3 read access
+![S3 read](screenshots/s3-read-access-ss.png)
+
+### S3 write denied
+![S3 write denied](screenshots/s3-write-denied-ss.png)
+
+### CloudWatch alarm
+![CloudWatch alarm](screenshots/cloudwatch-alarm-ss.png)
+
+### SNS subscription
+![SNS confirmed](screenshots/sns-confirmed-ss.png)
 
 ---
 
