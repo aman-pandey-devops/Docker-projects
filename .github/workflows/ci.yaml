@@ -21,4 +21,4 @@ jobs:
 
       - name: Check Python syntax
         working-directory: Flask-notes-app
-        run: python -m py_compile app.py
+        run: python -m py_compile app-aman.py
