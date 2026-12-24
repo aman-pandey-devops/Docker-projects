@@ -21,7 +21,7 @@ jobs:
 
       - name: Check Python Syntax
         working-directory: Flask-notes-app
-        run: python -m py_cpmpile app.py
+        run: python -m py_coompile app.py
 
       - name: Install pytest
         run: pip install pytest
