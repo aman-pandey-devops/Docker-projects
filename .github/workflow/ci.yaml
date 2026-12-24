@@ -19,6 +19,13 @@ jobs:
         working-directory: Flask-notes-app
         run: pip install -r requirements.txt
 
-      - name: Check Python syntax
+      - name: Check Python Syntax
         working-directory: Flask-notes-app
-        run: python -m py_compile app.py
+        run: python -m py_cpmpile app.py
+
+      - name: Install pytest
+        run: pip install pytest
+
+      - name: Run automated tests
+        working-directory: Flask-notes-app
+        run: pytest -v
