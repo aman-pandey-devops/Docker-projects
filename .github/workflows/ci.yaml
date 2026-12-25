@@ -1,4 +1,4 @@
-name: Flask App CI
+name: Flask notes App
 
 on:
   push:
@@ -6,11 +6,11 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    steps:
+    step:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Python
+      - name: setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -23,9 +23,13 @@ jobs:
         working-directory: Flask-notes-app
         run: python -m py_compile app.py
 
-      - name: Install pytest
+      - name: Insatll pytest
         run: pip install pytest
 
       - name: Run automated tests
         working-directory: Flask-notes-app
         run: pytest -v
+
+      - name: container run
+        working-directory: Flask-notes-app
+        run: docker build -t aman-notes-app:test .
