@@ -1,4 +1,4 @@
-from flask import Flask,render_template, request
+flask import Flask,render_template, request
 import os
 import psycopg
 from dotenv import load_dotenv
