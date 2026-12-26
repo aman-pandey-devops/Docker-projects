@@ -12,7 +12,7 @@ def test_home():
 
         response = client.get("/")
 
-        assert response.status_code == 2
+        assert response.status_code == 200
 
 
 def add(a,b):
