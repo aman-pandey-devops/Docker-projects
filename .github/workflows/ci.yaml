@@ -33,3 +33,31 @@ jobs:
       - name: container run
         working-directory: Flask-notes-app
         run: docker build -t aman-notes-app:test .
+
+      - name: AWS login
+        if: github.ref == 'refs/heads/main'
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: eu-north-1
+
+      - name: ECR login
+        if: github.ref == 'refs/heads/main'
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Push image to ECR
+        if: github.ref == 'refs/heads/main'
+        working-directory: Flask-notes-app
+        run: |
+          IMAGE=685248003859.dkr.ecr.eu-north-1.amazonaws.com/flask-app:latest
+          docker build -t $IMAGE .
+          docker push $IMAGE
+
+      - name: Deploy to ECS
+        if: github.ref == 'refs/heads/main'
+        run: |
+          aws ecs update-service \
+            --cluster flask-app-cluster \
+            --service Flask-app-service-9gq7ed9z \
+            --force-new-deployment
